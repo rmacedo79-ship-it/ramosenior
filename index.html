@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Ramo Sênior — Programa Educativo</title>
+
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0d2b1a">
+  <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/1066/1066371.png">
+
+  <style>
+    /* RESET E CORES GERAIS */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background: #0a0f0d;
+      font-family: 'Georgia', 'Times New Roman', serif;
+      color: #e8e0d0;
+    }
+
+    /* HEADER FIXO */
+    .header {
+      background: linear-gradient(135deg, #0d2b1a 0%, #1a4a2e 50%, #0d2b1a 100%);
+      border-bottom: 2px solid #2d6b3a;
+      padding: 20px 16px 12px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner { max-width: 900px; margin: 0 auto; }
+    .header-row { display: flex; align-items: center; gap: 12px; margin-bottom: 4px; }
+    .header-icon { font-size: 28px; }
+    .header-label { font-size: 11px; letter-spacing: 4px; color: #4ade80; text-transform: uppercase; font-weight: bold; }
+    .header-title { font-size: 20px; font-weight: normal; color: #fff; margin-bottom: 15px; }
+
+    /* NAVEGAÇÃO */
+    .nav-tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; }
+    .nav-tabs::-webkit-scrollbar { display: none; }
+    .nav-btn {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      color: #a0b0a8;
+      padding: 8px 16px;
+      border-radius: 20px;
+      font-size: 13px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .nav-btn.active {
+      background: #2d6b3a;
+      color: #fff;
+      border-color: #4ade80;
+    }
+
+    /* CONTEÚDO */
+    .container { max-width: 900px; margin: 0 auto; padding: 24px 16px; }
+    .section { display: none; }
+    .section.active { display: block; animation: fadeIn 0.4s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: #121a16;
+      border-left: 4px solid #2d6b3a;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    }
+    h2 { color: #4ade80; font-size: 18px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 16px; border-bottom: 1px solid #1a2e24; padding-bottom: 8px; }
+    p { line-height: 1.6; margin-bottom: 16px; color: #c0d0c8; }
+
+    .grid-eixos { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+    .eixo-item { background: #1a2e24; padding: 16px; border-radius: 6px; border: 1px solid #2d6b3a; }
+    .eixo-name { font-weight: bold; color: #fff; display: block; margin-bottom: 4px; }
+    .eixo-desc { font-size: 13px; color: #a0b0a8; }
+
+    /* TABELA COMPARATIVA */
+    .table-wrapper { overflow-x: auto; margin-top: 10px; border-radius: 8px; border: 1px solid #1a2e24; }
+    table { width: 100%; border-collapse: collapse; background: #0d1411; min-width: 500px; }
+    th, td { padding: 14px; text-align: left; border-bottom: 1px solid #1a2e24; font-size: 14px; }
+    th { background: #1a2e24; color: #4ade80; text-transform: uppercase; font-size: 11px; }
+    .td-campo { font-weight: bold; color: #fff; }
+    .td-old { color: #f87171; text-decoration: line-through; opacity: 0.7; }
+    .td-new { color: #4ade80; font-weight: bold; }
+
+    .footer { text-align: center; padding: 40px 24px; color: #4b6358; font-size: 12px; letter-spacing: 1px; }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="header-row">
+      <span class="header-icon">⚜️</span>
+      <span class="header-label">Escoteiros do Brasil</span>
+    </div>
+    <h1 class="header-title">Programa Educativo Sênior</h1>
+    <div class="nav-tabs">
+      <button class="nav-btn active" onclick="showSection('inicio', this)">Início</button>
+      <button class="nav-btn" onclick="showSection('eixos', this)">Eixos</button>
+      <button class="nav-btn" onclick="showSection('mudancas', this)">Mudanças</button>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div id="inicio" class="section active">
+    <div class="card">
+      <h2>O Novo Ramo Sênior</h2>
+      <p>A atualização 2025–2026 foca na autonomia e no protagonismo juvenil, simplificando processos e alinhando as competências aos desafios do mundo moderno.</p>
+      <p>O foco principal é o <strong>Desafio do Azimute</strong> e a jornada para o <strong>Escoteiro da Pátria</strong>.</p>
+    </div>
+  </div>
+
+  <div id="eixos" class="section">
+    <div class="card">
+      <h2>Eixos de Competência</h2>
+      <div class="grid-eixos">
+        <div class="eixo-item"><span class="eixo-name">Físico</span><span class="eixo-desc">Saúde e limites.</span></div>
+        <div class="eixo-item"><span class="eixo-name">Intelectual</span><span class="eixo-desc">Pensamento crítico.</span></div>
+        <div class="eixo-item"><span class="eixo-name">Caráter</span><span class="eixo-desc">Valores e identidade.</span></div>
+        <div class="eixo-item"><span class="eixo-name">Afetivo</span><span class="eixo-desc">Relações saudáveis.</span></div>
+        <div class="eixo-item"><span class="eixo-name">Social</span><span class="eixo-desc">Cidadania ativa.</span></div>
+        <div class="eixo-item"><span class="eixo-name">Espiritual</span><span class="eixo-desc">Conexão com o sagrado.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="mudancas" class="section">
+    <div class="card">
+      <h2>O que mudou?</h2>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Anterior</th>
+              <th>Atual</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-campo">Jornada Azimute</td>
+              <td class="td-old">1 pernoite</td>
+              <td class="td-new">2 pernoites</td>
+            </tr>
+            <tr>
+              <td class="td-campo">Patrulhas</td>
+              <td class="td-old">Até 6 jovens</td>
+              <td class="td-new">4 a 8 jovens</td>
+            </tr>
+            <tr>
+              <td class="td-campo">Acolhida</td>
+              <td class="td-old">Provas técnicas</td>
+              <td class="td-new">Integração gradual</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">⚜️ Ramo Sênior · Atualização 2025–2026</div>
+
+<script>
+  // Troca de seções
+  function showSection(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  // REGISTRO DO SERVICE WORKER (Para o modo App)
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./service-worker.js')
+        .then(reg => console.log('App pronto!'))
+        .catch(err => console.error('Erro no PWA:', err));
+    });
+  }
+</script>
+
+</body>
+</html>
